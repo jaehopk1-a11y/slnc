@@ -30,7 +30,6 @@ export async function submitRequest(_prevState: SubmitState, formData: FormData)
     }
   }
 
-  const requests = await getRequests();
   const newRequest: ASRequest = {
     id: `AS${Date.now()}`,
     createdAt: new Date().toISOString(),
@@ -45,7 +44,17 @@ export async function submitRequest(_prevState: SubmitState, formData: FormData)
     completedAt: null,
   };
 
-  await saveRequests([newRequest, ...requests]);
+  try {
+    const requests = await getRequests();
+    await saveRequests([newRequest, ...requests]);
+  } catch {
+    return {
+      ok: false,
+      message:
+        "이 데모 배포 환경에서는 접수 데이터가 저장되지 않습니다 (읽기 전용). 로컬 개발 환경이나 실제 데이터 연동 후 이용해주세요.",
+    };
+  }
+
   revalidatePath("/request");
   revalidatePath("/admin");
   return { ok: true, message: "AS 접수가 완료됐습니다." };
@@ -56,18 +65,22 @@ export async function updateRequestStatus(
   status: RequestStatus,
   assignee: string
 ) {
-  const requests = await getRequests();
-  const updated = requests.map((r) =>
-    r.id === id
-      ? {
-          ...r,
-          status,
-          assignee,
-          completedAt: status === "완료" ? new Date().toISOString() : r.completedAt,
-        }
-      : r
-  );
-  await saveRequests(updated);
+  try {
+    const requests = await getRequests();
+    const updated = requests.map((r) =>
+      r.id === id
+        ? {
+            ...r,
+            status,
+            assignee,
+            completedAt: status === "완료" ? new Date().toISOString() : r.completedAt,
+          }
+        : r
+    );
+    await saveRequests(updated);
+  } catch {
+    return;
+  }
   revalidatePath("/admin");
   revalidatePath("/request");
 }
