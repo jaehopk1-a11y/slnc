@@ -25,7 +25,7 @@ export function EquipmentFrequencyChart({
         <XAxis type="number" allowDecimals={false} />
         <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 12 }} />
         <Tooltip />
-        <Bar dataKey="count" fill="#0f172a" radius={[0, 4, 4, 0]} />
+        <Bar dataKey="count" fill="#14559b" radius={[0, 4, 4, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -46,7 +46,7 @@ export function StoreRankingChart({
         <XAxis dataKey="name" tick={{ fontSize: 12 }} />
         <YAxis allowDecimals={false} />
         <Tooltip />
-        <Bar dataKey="count" fill="#0f172a" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="count" fill="#14559b" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

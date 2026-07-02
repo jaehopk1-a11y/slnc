@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/nav";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "SL&C 주방설비 AS",
@@ -24,14 +13,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-slate-50">
+    <html lang="ko" className="h-full antialiased">
+      <body
+        className="flex h-full min-h-screen bg-background text-foreground"
+        style={{
+          fontFamily:
+            "'Segoe UI','Malgun Gothic',system-ui,-apple-system,sans-serif",
+        }}
+      >
         <Nav />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-          {children}
+        <main className="min-w-0 flex-1 overflow-y-auto px-8 py-7">
+          <div className="mx-auto w-full max-w-5xl">{children}</div>
         </main>
       </body>
     </html>
